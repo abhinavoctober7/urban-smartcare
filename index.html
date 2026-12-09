@@ -61,8 +61,10 @@
   ul{margin:0;padding:0;list-style:none;}
   img{max-width:100%;display:block;}
   section{padding:100px 24px;}
+  @media (max-width:640px){section{padding:64px 20px;}}
+  @media (max-width:420px){section{padding:52px 16px;}}
   .wrap{max-width:var(--maxw);margin:0 auto;}
-  h1,h2,h3,h4{margin:0;letter-spacing:-0.025em;}
+  h1,h2,h3,h4{margin:0;letter-spacing:-0.025em;line-height:1.15;}
   .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;}
 
   .eyebrow{
@@ -82,6 +84,11 @@
   @media (max-width:640px){#request .section-head h2{white-space:normal;}}
   .section-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;}
   .section-head p{color:var(--text-muted);font-size:17px;margin-top:16px;}
+  @media (max-width:640px){
+    .eyebrow{margin-bottom:22px;}
+    .section-head{margin-bottom:36px;}
+    .section-head p{margin-top:12px;}
+  }
 
   /* Buttons */
   .btn{
@@ -153,6 +160,12 @@
     nav.facilities{display:none;}
     .btn-nav-outline{display:none;}
   }
+  @media (max-width:480px){
+    header.nav{margin:12px 10px 0;}
+    .nav-inner{height:44px;padding:0 14px;gap:10px;}
+    .logo{font-size:21px;}
+    .btn-nav-pink{font-size:11px;padding:7px 12px;}
+  }
 
   /* Hero */
   .hero{
@@ -173,11 +186,17 @@
     color:var(--text-muted);font-size:18px;
   }
   .hero-ctas{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap;}
+  @media (max-width:480px){
+    .hero{padding:72px 20px 56px;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;}
+  }
 
   /* industries section */
   .industries{padding:64px 24px 0;text-align:center;}
 
   .industries .grid-3{text-align:left;margin-top:40px;}
+  @media (max-width:640px){.industries .grid-3{margin-top:24px;}}
   .cat-badge{
     display:inline-flex;padding:5px 12px;border-radius:8px;
     font-size:13px;font-weight:700;white-space:nowrap;margin-bottom:16px;
@@ -198,7 +217,7 @@
   /* Cards grid (services) */
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
   @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:620px){.grid-3{grid-template-columns:1fr;}}
+  @media (max-width:620px){.grid-3{grid-template-columns:1fr;gap:18px;}}
 
   .card{
     background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);
@@ -206,6 +225,10 @@
     transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
   .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-card-hover);border-color:#D6D6D6;}
+  @media (max-width:480px){
+    .card{padding:22px;}
+    .card-img{margin:-22px -22px 18px;}
+  }
   .icon-badge{
     width:46px;height:46px;border-radius:8px;
     display:flex;align-items:center;justify-content:center;
@@ -242,17 +265,30 @@
   .why-item p{font-size:14.5px;color:var(--text-muted);margin:0;}
   @media (max-width:860px){
     .why-layout{grid-template-columns:1fr;gap:32px;}
-    .why-intro{position:static;}
+    .why-intro{position:static;text-align:center;}
+    .why-intro p{margin-left:auto;margin-right:auto;}
+  }
+  @media (max-width:640px){
+    .why-intro .eyebrow{margin-bottom:22px;}
+    .why-intro p{margin-top:12px;}
+  }
+  @media (max-width:480px){
+    .why-item{padding:20px 0;gap:14px;}
   }
 
   /* branch */
   .branch-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
-  @media (max-width:860px){.branch-wrap{grid-template-columns:1fr;}}
+  @media (max-width:860px){
+    .branch-wrap{grid-template-columns:1fr;}
+    .branch-wrap .branch-card{order:1;}
+    .branch-wrap .map-box{order:2;}
+  }
   .map-box{
     border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--border);
     height:320px;background:var(--bg-soft-2);
     box-shadow:var(--shadow-card);
   }
+  @media (max-width:480px){.map-box{height:220px;}}
   .map-box iframe{display:block;}
   .branch-card h3{font-size:23px;font-weight:800;margin-bottom:24px;}
   .branch-line{display:flex;gap:13px;margin-bottom:16px;align-items:flex-start;}
@@ -311,7 +347,54 @@
     box-shadow:0 0 0 3px var(--tint-pink-bg);
   }
   .field textarea{resize:vertical;min-height:90px;}
+
+  /* Custom select (replaces native OS dropdown popup) */
+  .custom-select{position:relative;}
+  .custom-select select{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  .custom-select-trigger{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px;border-radius:8px;border:1.5px solid var(--border);
+    background:var(--bg-soft);color:var(--text);font-family:inherit;font-size:14.5px;
+    cursor:pointer;text-align:left;
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .custom-select-trigger:hover{border-color:#c9c6c6;}
+  .custom-select-trigger .cs-value.is-placeholder{color:var(--text-muted);}
+  .custom-select-trigger .cs-chev{
+    width:16px;height:16px;flex:none;color:var(--text-muted);
+    stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    transition:transform .15s ease;
+  }
+  .custom-select.open .custom-select-trigger{
+    border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--tint-pink-bg);
+  }
+  .custom-select.open .cs-chev{transform:rotate(180deg);color:var(--accent);}
+  .custom-select.invalid .custom-select-trigger{border-color:#d9534f;}
+  .custom-select-panel{
+    position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;
+    background:#fff;border:1px solid var(--border);border-radius:10px;
+    box-shadow:0 10px 30px rgba(19,18,26,.14), 0 2px 8px rgba(19,18,26,.08);
+    max-height:260px;overflow-y:auto;padding:6px;
+    opacity:0;visibility:hidden;transform:translateY(-4px);
+    transition:opacity .12s ease, transform .12s ease, visibility .12s;
+  }
+  .custom-select.open .custom-select-panel{opacity:1;visibility:visible;transform:translateY(0);}
+  .custom-select-option{
+    padding:10px 12px;border-radius:7px;font-size:14.5px;color:var(--text);cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .custom-select-option.cs-placeholder{color:var(--text-muted);}
+  .custom-select-option:hover,.custom-select-option.active{background:var(--tint-pink-bg);}
+  .custom-select-option.selected{color:var(--accent);font-weight:700;}
+  .custom-select-option .cs-check{width:15px;height:15px;flex:none;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden;}
+  .custom-select-option.selected .cs-check{visibility:visible;}
   .form-card-body button[type="submit"]{display:block;margin:28px 0 0 auto;min-width:260px;padding:17px 32px;}
+  @media (max-width:480px){
+    .form-card-body button[type="submit"]{width:100%;min-width:0;margin-left:0;}
+  }
   .form-success{
     display:none;align-items:center;gap:10px;
     background:#ecf9f4;border:1px solid #bfead9;color:#1b7a56;
@@ -319,6 +402,13 @@
   }
   .form-success.show{display:flex;}
   .form-success .ic{width:17px;height:17px;flex:none;}
+  .form-error{
+    display:none;align-items:center;gap:10px;
+    background:#fdecea;border:1px solid #f3c2bd;color:#a3312a;
+    padding:14px 16px;border-radius:8px;font-size:14px;font-weight:600;margin-top:16px;
+  }
+  .form-error.show{display:flex;}
+  .form-error .ic{width:17px;height:17px;flex:none;}
 
   /* CTA banner */
   .cta-banner{
@@ -330,18 +420,28 @@
   .cta-banner h2{font-size:clamp(26px,4vw,38px);font-weight:800;}
   .cta-banner p{color:#d4d2de;margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto;}
   .cta-banner .hero-ctas{margin-top:30px;}
+  @media (max-width:480px){
+    .cta-banner{margin:0 16px;padding:44px 24px;}
+  }
 
   /* Footer */
   footer{background:var(--footer-bg);color:var(--footer-text);padding:68px 24px 28px;}
   .footer-grid{
-    display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;
+    display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:40px;
     padding-bottom:42px;border-bottom:1px solid var(--footer-border);
   }
-  @media (max-width:800px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:800px){
+    footer{padding:48px 20px 24px;}
+    .footer-grid{grid-template-columns:1fr;justify-content:start;gap:32px;text-align:center;}
+    .footer-brand .logo{margin-left:auto;margin-right:auto;width:max-content;}
+    .footer-brand p{margin-left:auto;margin-right:auto;}
+    .social-row{justify-content:center;}
+    .footer-col .f-disabled{justify-content:center;}
+  }
   .footer-col h5{color:#fff;font-size:13px;font-weight:700;margin-bottom:18px;letter-spacing:.04em;text-transform:uppercase;}
   .footer-col ul li{margin-bottom:12px;font-size:14px;}
   .footer-col ul li a:hover{color:#fff;}
-  .footer-col .f-disabled{color:#585858;cursor:not-allowed;display:inline-flex;align-items:center;gap:6px;}
+  .footer-col .f-disabled{color:#585858;cursor:not-allowed;display:flex;align-items:center;gap:6px;}
   .footer-col .f-disabled .ic{width:12px;height:12px;stroke-width:2.2;}
   .footer-brand .logo{margin-bottom:16px;}
   .footer-brand p{font-size:14px;max-width:260px;color:#A4A4A4;}
@@ -357,6 +457,7 @@
     display:flex;justify-content:space-between;align-items:center;
     padding-top:26px;font-size:13px;color:#868686;flex-wrap:wrap;gap:10px;
   }
+  @media (max-width:800px){.footer-bottom{justify-content:center;text-align:center;}}
 
 </style>
 </head>
@@ -380,6 +481,7 @@
     <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
     <symbol id="i-logomark" viewBox="0 0 24 24"><line x1="5" y1="2" x2="5" y2="22"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="19" y1="2" x2="19" y2="22"/><line x1="2" y1="9" x2="22" y2="9"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="2"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.6v1.9h.05c.5-.95 1.75-1.9 3.6-1.9 3.85 0 4.75 2.5 4.75 5.8V21h-4v-5.7c0-1.35-.03-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3V21H9z"/></symbol>
@@ -577,13 +679,13 @@
             </div>
             <div class="field">
               <label for="a-email">Email</label>
-              <input id="a-email" type="email" placeholder="you@example.com" required>
+              <input id="a-email" type="email" placeholder="you@example.com" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Enter a valid email address, e.g. you@example.com" required>
             </div>
           </div>
           <div class="f-row">
             <div class="field">
               <label for="a-phone">Phone Number</label>
-              <input id="a-phone" type="tel" placeholder="00000 00000" required>
+              <input id="a-phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="0000000000" required>
             </div>
             <div class="field">
               <label for="a-city">City / Location</label>
@@ -627,6 +729,7 @@
           </div>
           <button type="submit" class="btn btn-dark">Submit Application</button>
           <div class="form-success" id="apply-success"><svg class="ic"><use href="#i-check-circle"/></svg> Thanks! Your application has been received — our team will contact you shortly.</div>
+          <div class="form-error" id="apply-error"><svg class="ic"><use href="#i-alert-circle"/></svg> Something went wrong submitting your application. Please try again.</div>
         </form>
         </div>
       </div>
@@ -662,11 +765,11 @@
             <div class="f-row">
               <div class="field">
                 <label for="r-email">Business Email</label>
-                <input id="r-email" type="email" placeholder="you@company.com" required>
+                <input id="r-email" type="email" placeholder="you@company.com" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Enter a valid email address, e.g. you@company.com" required>
               </div>
               <div class="field">
                 <label for="r-phone">Phone Number</label>
-                <input id="r-phone" type="tel" placeholder="00000 00000" required>
+                <input id="r-phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="0000000000" required>
               </div>
             </div>
             <div class="field">
@@ -693,8 +796,46 @@
                 <input id="r-count" type="number" min="1" placeholder="e.g. 10" required>
               </div>
               <div class="field">
-                <label for="r-location">Location / City</label>
-                <input id="r-location" type="text" placeholder="Deployment location" required>
+                <label for="r-location">State</label>
+                <select id="r-location" required>
+                  <option value="">Select a state</option>
+                  <option>Andhra Pradesh</option>
+                  <option>Arunachal Pradesh</option>
+                  <option>Assam</option>
+                  <option>Bihar</option>
+                  <option>Chhattisgarh</option>
+                  <option>Goa</option>
+                  <option>Gujarat</option>
+                  <option>Haryana</option>
+                  <option>Himachal Pradesh</option>
+                  <option>Jharkhand</option>
+                  <option>Karnataka</option>
+                  <option>Kerala</option>
+                  <option>Madhya Pradesh</option>
+                  <option>Maharashtra</option>
+                  <option>Manipur</option>
+                  <option>Meghalaya</option>
+                  <option>Mizoram</option>
+                  <option>Nagaland</option>
+                  <option>Odisha</option>
+                  <option>Punjab</option>
+                  <option>Rajasthan</option>
+                  <option>Sikkim</option>
+                  <option>Tamil Nadu</option>
+                  <option>Telangana</option>
+                  <option>Tripura</option>
+                  <option>Uttar Pradesh</option>
+                  <option>Uttarakhand</option>
+                  <option>West Bengal</option>
+                  <option>Andaman and Nicobar Islands</option>
+                  <option>Chandigarh</option>
+                  <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                  <option>Delhi (NCT)</option>
+                  <option>Jammu and Kashmir</option>
+                  <option>Ladakh</option>
+                  <option>Lakshadweep</option>
+                  <option>Puducherry</option>
+                </select>
               </div>
             </div>
             <div class="field">
@@ -703,6 +844,7 @@
             </div>
             <button type="submit" class="btn btn-primary">Request Manpower</button>
             <div class="form-success" id="request-success"><svg class="ic"><use href="#i-check-circle"/></svg> Thanks! Your request has been received — our team will reach out shortly.</div>
+            <div class="form-error" id="request-error"><svg class="ic"><use href="#i-alert-circle"/></svg> Something went wrong submitting your request. Please try again.</div>
         </form>
         </div>
       </div>
@@ -752,15 +894,6 @@
         <li><a href="#services">Our Services</a></li>
       </ul>
     </div>
-    <div class="footer-col">
-      <h5>Company</h5>
-      <ul>
-        <li><a href="#top">About Us</a></li>
-        <li><a href="#request">Contact</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Terms of Service</a></li>
-      </ul>
-    </div>
   </div>
   <div class="wrap footer-bottom">
     <span>© 2026 Urban SmartCare. All rights reserved.</span>
@@ -769,16 +902,184 @@
 </footer>
 
 <script>
+  (function(){
+    var CHEV = '<svg class="cs-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+    var CHECK = '<svg class="cs-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function closeAll(except){
+      document.querySelectorAll('.custom-select.open').forEach(function(cs){
+        if(cs!==except){cs.classList.remove('open');cs.querySelector('.custom-select-trigger').setAttribute('aria-expanded','false');}
+      });
+    }
+
+    function enhance(select){
+      var originalId = select.id;
+      select.id = originalId+'-native';
+      select.setAttribute('tabindex','-1');
+      select.setAttribute('aria-hidden','true');
+
+      var wrapper = document.createElement('div');
+      wrapper.className = 'custom-select';
+
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.id = originalId;
+      trigger.className = 'custom-select-trigger';
+      trigger.setAttribute('aria-haspopup','listbox');
+      trigger.setAttribute('aria-expanded','false');
+      trigger.innerHTML = '<span class="cs-value"></span>'+CHEV;
+      var valueEl = trigger.querySelector('.cs-value');
+
+      var panel = document.createElement('ul');
+      panel.className = 'custom-select-panel';
+      panel.setAttribute('role','listbox');
+
+      var options = Array.from(select.options).map(function(opt){
+        var li = document.createElement('li');
+        li.className = 'custom-select-option'+(opt.value===''?' cs-placeholder':'');
+        li.setAttribute('role','option');
+        li.dataset.value = opt.value;
+        li.innerHTML = '<span>'+opt.textContent+'</span>'+CHECK;
+        panel.appendChild(li);
+        return li;
+      });
+
+      function sync(){
+        var opt = select.options[select.selectedIndex];
+        valueEl.textContent = opt ? opt.textContent : '';
+        valueEl.classList.toggle('is-placeholder', !select.value);
+        options.forEach(function(li){li.classList.toggle('selected', li.dataset.value===select.value);});
+        wrapper.classList.remove('invalid');
+      }
+
+      trigger.addEventListener('click', function(e){
+        e.stopPropagation();
+        var isOpen = wrapper.classList.contains('open');
+        closeAll(wrapper);
+        wrapper.classList.toggle('open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        if(!isOpen){
+          var sel = panel.querySelector('.selected') || options[0];
+          options.forEach(function(o){o.classList.remove('active');});
+          if(sel) sel.classList.add('active');
+        }
+      });
+
+      panel.addEventListener('click', function(e){
+        var li = e.target.closest('.custom-select-option');
+        if(!li) return;
+        select.value = li.dataset.value;
+        select.dispatchEvent(new Event('change', {bubbles:true}));
+        wrapper.classList.remove('open');
+        trigger.setAttribute('aria-expanded','false');
+      });
+
+      select.addEventListener('change', sync);
+
+      trigger.addEventListener('keydown', function(e){
+        var activeIdx = options.findIndex(function(o){return o.classList.contains('active');});
+        if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+          e.preventDefault();
+          if(!wrapper.classList.contains('open')){
+            closeAll(wrapper);
+            wrapper.classList.add('open');
+            trigger.setAttribute('aria-expanded','true');
+            if(activeIdx===-1) activeIdx = options.findIndex(function(o){return o.classList.contains('selected');});
+          }
+          activeIdx = e.key==='ArrowDown' ? Math.min(activeIdx+1, options.length-1) : Math.max(activeIdx-1, 0);
+          options.forEach(function(o){o.classList.remove('active');});
+          options[activeIdx].classList.add('active');
+          options[activeIdx].scrollIntoView({block:'nearest'});
+        } else if(e.key==='Enter' || e.key===' '){
+          e.preventDefault();
+          if(wrapper.classList.contains('open') && activeIdx>-1){
+            options[activeIdx].click();
+          } else {
+            trigger.click();
+          }
+        } else if(e.key==='Escape'){
+          wrapper.classList.remove('open');
+          trigger.setAttribute('aria-expanded','false');
+        }
+      });
+
+      select.addEventListener('invalid', function(){wrapper.classList.add('invalid');});
+
+      select.parentNode.insertBefore(wrapper, select);
+      wrapper.appendChild(trigger);
+      wrapper.appendChild(panel);
+      wrapper.appendChild(select);
+      sync();
+    }
+
+    document.addEventListener('click', function(){closeAll(null);});
+    document.querySelectorAll('.field select').forEach(enhance);
+  })();
+
+  ['a-phone','r-phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+  });
+
+  var SHEETDB_URL = 'https://sheetdb.io/api/v1/mk13ejc75lbjb';
+
+  function postToSheet(form, sheetName, payload, successEl, errorEl){
+    var submitBtn = form.querySelector('button[type="submit"]');
+    successEl.classList.remove('show');
+    errorEl.classList.remove('show');
+    submitBtn.disabled = true;
+
+    fetch(SHEETDB_URL + '?sheet=' + encodeURIComponent(sheetName), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ data: [payload] })
+    }).then(function(res){
+      if(!res.ok) throw new Error('Request failed with ' + res.status);
+      return res.json();
+    }).then(function(){
+      successEl.classList.add('show');
+      form.reset();
+      form.querySelectorAll('select').forEach(function(sel){
+        sel.dispatchEvent(new Event('change', {bubbles:true}));
+      });
+    }).catch(function(err){
+      console.error('SheetDB submit failed:', err);
+      errorEl.classList.add('show');
+    }).finally(function(){
+      submitBtn.disabled = false;
+    });
+  }
+
   document.getElementById('apply-form').addEventListener('submit', function(e){
     e.preventDefault();
-    document.getElementById('apply-success').classList.add('show');
-    this.reset();
+    var form = this;
+    postToSheet(form, 'Sheet1', {
+      'Timestamp': new Date().toISOString(),
+      'Full Name': document.getElementById('a-name').value,
+      'Email': document.getElementById('a-email').value,
+      'Phone': document.getElementById('a-phone').value,
+      'City': document.getElementById('a-city').value,
+      'Role': document.getElementById('a-role-native').value,
+      'Experience': document.getElementById('a-exp-native').value,
+      'Cover Note': document.getElementById('a-msg').value
+    }, document.getElementById('apply-success'), document.getElementById('apply-error'));
   });
 
   document.getElementById('request-form').addEventListener('submit', function(e){
     e.preventDefault();
-    document.getElementById('request-success').classList.add('show');
-    this.reset();
+    var form = this;
+    postToSheet(form, 'Sheet2', {
+      'Timestamp': new Date().toISOString(),
+      'Company Name': document.getElementById('r-company').value,
+      'Contact Person': document.getElementById('r-contact').value,
+      'Email': document.getElementById('r-email').value,
+      'Phone': document.getElementById('r-phone').value,
+      'Role Needed': document.getElementById('r-role-native').value,
+      'Personnel Count': document.getElementById('r-count').value,
+      'State': document.getElementById('r-location-native').value,
+      'Additional Requirements': document.getElementById('r-msg').value
+    }, document.getElementById('request-success'), document.getElementById('request-error'));
   });
 </script>
 
