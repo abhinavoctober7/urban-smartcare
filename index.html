@@ -688,8 +688,46 @@
               <input id="a-phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="0000000000" required>
             </div>
             <div class="field">
-              <label for="a-city">City / Location</label>
-              <input id="a-city" type="text" placeholder="e.g. Ghaziabad" required>
+              <label for="a-city">State</label>
+              <select id="a-city" required>
+                <option value="">Select a state</option>
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chhattisgarh</option>
+                <option>Goa</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Tripura</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+                <option>Andaman and Nicobar Islands</option>
+                <option>Chandigarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                <option>Delhi (NCT)</option>
+                <option>Jammu and Kashmir</option>
+                <option>Ladakh</option>
+                <option>Lakshadweep</option>
+                <option>Puducherry</option>
+              </select>
             </div>
           </div>
           <div class="f-row">
@@ -1059,7 +1097,7 @@
       'Full Name': document.getElementById('a-name').value,
       'Email': document.getElementById('a-email').value,
       'Phone': document.getElementById('a-phone').value,
-      'City': document.getElementById('a-city').value,
+      'City': document.getElementById('a-city-native').value,
       'Role': document.getElementById('a-role-native').value,
       'Experience': document.getElementById('a-exp-native').value,
       'Cover Note': document.getElementById('a-msg').value
